@@ -1,0 +1,216 @@
+import type { ReactNode } from 'react';
+
+const EDU_ICON_SRC = '/assets/edu.svg';
+const USERS_ICON_SRC = '/assets/users.svg';
+const COMPANY_ICON_SRC = '/assets/company.svg';
+const LECTURE_ICON_SRC = '/assets/lecture.svg';
+const WEBSITE_ICON_SRC = '/assets/website.svg';
+const SETTINGS_ICON_SRC = '/assets/settings.svg';
+const SNIPERFACTORY_LOGO_SRC = '/assets/sniperfactory.svg';
+const INSIDEOUT_LOGO_SRC = '/assets/insideout.svg';
+const NOTICE_ICON_SRC = '/assets/crm-notice.svg';
+
+export function Sidebar({
+  sections,
+  onToggleSection,
+  globalQuery,
+  onSearchOpen,
+  onOpenPage,
+  activePageLabel,
+  isMasterAccount = true,
+}: {
+  sections: Record<string, boolean>;
+  onToggleSection: (key: string) => void;
+  globalQuery: string;
+  onSearchOpen: () => void;
+  onOpenPage: (label: string) => void;
+  activePageLabel: string;
+  isMasterAccount?: boolean;
+}) {
+  const query = globalQuery.trim().toLowerCase();
+
+  return (
+    <aside className="sidebar">
+      <div className="sidebar__content">
+        <div className="workspace-switch">
+          <button className="workspace-switch__item workspace-switch__item--active" type="button">
+            <img className="workspace-switch__icon" src={SNIPERFACTORY_LOGO_SRC} alt="" aria-hidden="true" />
+            <span>스팩</span>
+          </button>
+          <button className="workspace-switch__item" type="button">
+            <img className="workspace-switch__icon" src={INSIDEOUT_LOGO_SRC} alt="" aria-hidden="true" />
+            <span>인사</span>
+          </button>
+        </div>
+
+        <nav className="menu">
+          <MenuItem icon={<MenuIcon src={NOTICE_ICON_SRC} className="sidebar-menu__icon" />} label="공지사항" active={activePageLabel === '공지사항'} highlighted={query ? '공지사항'.includes(query) : false} onOpenPage={() => onOpenPage('공지사항')} />
+          <MenuItem
+            icon={<MenuIcon src={EDU_ICON_SRC} className="sidebar-menu__icon" />}
+            label="사업 관리"
+            onOpenPage={() => onOpenPage('사업 관리')}
+            active={activePageLabel === '사업 관리'}
+            highlighted={query ? '사업 관리'.includes(query) : false}
+          />
+          <SidebarSection
+            label="회원관리"
+            open={sections.member}
+            onToggle={() => onToggleSection('member')}
+            onOpenPage={() => onOpenPage('회원관리')}
+            highlighted={['회원관리', '회원 관리', '회원 리스트', '사전 지원자 리스트', '정식 지원자 리스트', '오픈 알림 지원자'].some((item) =>
+              item.toLowerCase().includes(query),
+            )}
+            items={[
+              { label: '회원 리스트' },
+              { label: '사전 지원자 리스트' },
+              { label: '정식 지원자 리스트' },
+              { label: '오픈 알림 지원자' },
+            ]}
+            icon={<MenuIcon src={USERS_ICON_SRC} className="sidebar-menu__icon" />}
+          />
+          <MenuItem icon={<MenuIcon src={COMPANY_ICON_SRC} className="sidebar-menu__icon" />} label="기업 관리" active={activePageLabel === '기업 관리'} highlighted={query ? '기업 관리'.includes(query) : false} onOpenPage={() => onOpenPage('기업 관리')} />
+          <MenuItem
+            icon={<MenuIcon src={LECTURE_ICON_SRC} className="sidebar-menu__icon" />}
+            label="강사/멘토 관리"
+            active={activePageLabel === '강사/멘토 관리'}
+            highlighted={query ? '강사/멘토 관리'.includes(query) : false}
+            onOpenPage={() => onOpenPage('강사/멘토 관리')}
+          />
+          <SidebarSection
+            icon={<MenuIcon src={WEBSITE_ICON_SRC} className="sidebar-menu__icon" />}
+            label="웹사이트관리"
+            open={sections.website}
+            onToggle={() => onToggleSection('website')}
+            onOpenPage={() => onOpenPage('웹사이트관리')}
+            highlighted={['웹사이트관리', '웹사이트 관리', '배너', '팝업', '메인 FAQ'].some((item) => item.toLowerCase().includes(query))}
+            items={[{ label: '배너' }, { label: '팝업' }, { label: '메인 FAQ' }]}
+          />
+          <SidebarSection
+            icon={<MenuIcon src={SETTINGS_ICON_SRC} className="sidebar-menu__icon" />}
+            label="설정"
+            open={sections.settings}
+            onToggle={() => onToggleSection('settings')}
+            onOpenPage={() => onOpenPage('설정')}
+            highlighted={['설정', '관리자 및 권한 관리', '약관 관리'].some((item) => item.toLowerCase().includes(query))}
+            items={[{ label: '관리자 및 권한 관리' }, ...(isMasterAccount ? [{ label: '약관 관리' }] : [])]}
+          />
+        </nav>
+      </div>
+
+    </aside>
+  );
+}
+
+function MenuItem({
+  icon,
+  label,
+  active = false,
+  highlighted = false,
+  onOpenPage,
+}: {
+  icon: ReactNode;
+  label: string;
+  active?: boolean;
+  highlighted?: boolean;
+  onOpenPage?: () => void;
+}) {
+  return (
+    <button
+      type="button"
+      className={`menu-item ${active ? 'menu-item--active' : ''} ${highlighted ? 'menu-item--highlighted' : ''}`}
+      onClick={onOpenPage}
+    >
+      {icon}
+      <span>{label}</span>
+    </button>
+  );
+}
+
+function SidebarSection({
+  icon,
+  label,
+  open,
+  onToggle,
+  items,
+  highlighted = false,
+  onOpenPage,
+}: {
+  icon: ReactNode;
+  label: string;
+  open: boolean;
+  onToggle: () => void;
+  items: Array<{ label: string; nested?: Array<{ label: string }> }>;
+  highlighted?: boolean;
+  onOpenPage?: (label?: string) => void;
+}) {
+  return (
+    <div className="sidebar-section">
+      <button
+        type="button"
+        className={`menu-item menu-item--section ${open ? 'menu-item--open' : ''} ${highlighted ? 'menu-item--highlighted' : ''}`}
+        onClick={() => {
+          onToggle();
+          onOpenPage?.(label);
+        }}
+      >
+        {icon}
+        <span>{label}</span>
+        <ChevronIcon rotated={open} />
+      </button>
+
+      {open ? (
+        <div className="submenu">
+          {items.map((item) => (
+            <div key={item.label} className="submenu-block">
+              <button type="button" className="submenu-item" onClick={() => onOpenPage?.(item.label)}>
+                <span>{item.label}</span>
+                {item.nested ? <ChevronIcon rotated /> : null}
+              </button>
+              {item.nested ? (
+                <div className="submenu-nested">
+                  {item.nested.map((nestedItem) => (
+                    <button
+                      type="button"
+                      className="submenu-item submenu-item--nested"
+                      key={nestedItem.label}
+                      onClick={() => onOpenPage?.(nestedItem.label)}
+                    >
+                      <span>{nestedItem.label}</span>
+                    </button>
+                  ))}
+                </div>
+              ) : null}
+            </div>
+          ))}
+        </div>
+      ) : null}
+    </div>
+  );
+}
+
+function MenuIcon({ src, className }: { src: string; className?: string }) {
+  return (
+    <img
+      src={src}
+      alt=""
+      aria-hidden="true"
+      className={className}
+    />
+  );
+}
+
+function ChevronIcon({ rotated = false }: { rotated?: boolean }) {
+  return (
+    <svg
+      width="16"
+      height="16"
+      viewBox="0 0 16 16"
+      fill="none"
+      xmlns="http://www.w3.org/2000/svg"
+      aria-hidden="true"
+      className={rotated ? 'chevron chevron--open' : 'chevron'}
+    >
+      <path d="M5 6L8 9L11 6" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
+    </svg>
+  );
+}
