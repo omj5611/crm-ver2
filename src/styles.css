@@ -11,29 +11,34 @@
   --gray-800: #1f2937;
   --gray-900: #111827;
   --gray-950: #030712;
-  --blue-50: #eff6ff;
-  --blue-100: #dbeafe;
-  --blue-500: #3b82f6;
-  --blue-600: #2563eb;
-  --blue-700: #1d4ed8;
-  --green-50: #f0fdf4;
-  --green-100: #dcfce7;
-  --green-600: #16a34a;
+  /* crm-ver2 신규 블루 램프 — 더 선명하고 생동감 있는 톤 */
+  --blue-50: #eef3ff;
+  --blue-100: #dde7ff;
+  --blue-500: #5b7cfa;
+  --blue-600: #2f5cf6;
+  --blue-700: #1e40cc;
+  --green-50: #ecfdf3;
+  --green-100: #d1fadf;
+  --green-600: #12a150;
   --amber-400: #fbbf24;
   --amber-500: #f59e0b;
   --red-50: #fef2f2;
-  --red-600: #dc2626;
-  --shadow-neutral-04: none;
-  --shadow-neutral-08: none;
-  --shadow-neutral-12: none;
-  --content-inset-x: 28px;
-  --content-inset-top: 26px;
-  --content-inset-bottom: 44px;
+  --red-600: #e5484d;
+  /* crm-ver2 소프트 엘리베이션 (그림자 도입) */
+  --shadow-neutral-04: 0 1px 2px rgba(16, 24, 40, 0.04);
+  --shadow-neutral-08: 0 1px 2px rgba(16, 24, 40, 0.04), 0 2px 6px rgba(16, 24, 40, 0.05);
+  --shadow-neutral-12: 0 8px 24px rgba(16, 24, 40, 0.10);
+  --u-shadow-card: 0 1px 2px rgba(16, 24, 40, 0.04), 0 2px 6px rgba(16, 24, 40, 0.05);
+  --u-shadow-pop: 0 10px 30px rgba(16, 24, 40, 0.12);
+  --canvas: #f4f6fb;
+  --content-inset-x: 32px;
+  --content-inset-top: 28px;
+  --content-inset-bottom: 48px;
   --content-block-gap: 20px;
-  --u-radius-card: 12px;
-  --u-radius-control: 10px;
+  --u-radius-card: 16px;
+  --u-radius-control: 12px;
   --u-radius-chip: 8px;
-  --u-control-height: 40px;
+  --u-control-height: 42px;
   --u-border: 1px solid var(--gray-200);
   --sidebar-width: 240px;
   --app-sidebar-width: 240px;
@@ -22305,4 +22310,103 @@ table * {
 .company-card {
   padding: 24px 0 20px;
   gap: 14px;
+}
+
+/* ═══════════════════════════════════════════════════════════════════
+   crm-ver2 테마 레이어 — 업그레이드된 비주얼 시스템
+   · 콘텐츠 캔버스: 은은한 회색 배경 위에 흰색 카드가 떠 있는 구성
+   · 소프트 섀도우로 깊이감 / 더 큰 라운드 / 선명한 블루 / 굵은 타이틀
+   · 좌측 사이드바 · 상단 탭은 유지
+   ═══════════════════════════════════════════════════════════════════ */
+
+/* ── 콘텐츠 캔버스 ── */
+.crm-main {
+  background: var(--canvas);
+}
+.business-page,
+.member-page,
+.instructor-page,
+.notice-page,
+.faq-page,
+.admin-page,
+.banner-page,
+.feedback-page,
+.calendar-page {
+  background: transparent;
+}
+
+/* ── 카드: 흰색 + 경계선 + 소프트 섀도우 + 큰 라운드 ── */
+.filters-panel,
+.filter-card,
+.list-card,
+.company-board,
+.member-page__filters,
+.member-page__table-card,
+.faq-page__filters,
+.faq-page__table-wrap,
+.instructor-board__filters,
+.instructor-board__scroll,
+.business-page__filter-card,
+.business-card,
+.business-detail-panel,
+.business-detail-panel__course-item,
+.member-page__summary-card,
+.notice-page__summary-card,
+.instructor-page__summary-card,
+.admin-page__card,
+.admin-page__permission-card,
+.admin-page__summary-item {
+  border: 1px solid var(--gray-200);
+  border-radius: var(--u-radius-card);
+  background: var(--white);
+  box-shadow: var(--u-shadow-card);
+}
+
+/* 중첩 카드(코스 아이템·요약 카드)는 라운드를 한 단계 작게 */
+.business-detail-panel__course-item,
+.member-page__summary-card,
+.notice-page__summary-card,
+.instructor-page__summary-card,
+.admin-page__summary-item {
+  border-radius: var(--u-radius-control);
+}
+
+/* 선택/hover 강조 */
+.business-card {
+  transition: box-shadow 0.16s ease, border-color 0.16s ease, transform 0.16s ease;
+}
+.business-card:hover {
+  box-shadow: var(--u-shadow-pop);
+  border-color: var(--gray-300);
+}
+.business-card--selected {
+  border-color: var(--blue-500);
+  box-shadow: 0 0 0 1px var(--blue-500), var(--u-shadow-card);
+}
+
+/* ── 페이지 타이틀: 더 굵고 크게 ── */
+.business-page__title,
+.instructor-page__title,
+.member-page__title,
+.notice-page__title,
+.admin-page__title,
+.faq-page__title,
+.calendar-hero h1 {
+  font-size: 24px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+
+/* ── 주요 버튼: 새 블루 + 소프트 섀도우 ── */
+.faq-page__primary,
+.notice-page__register-button,
+.business-page__register-button,
+.member-page__primary-button {
+  box-shadow: 0 1px 2px rgba(47, 92, 246, 0.24);
+}
+
+/* ── 상태 칩/뱃지: 새 블루 톤 반영 (토큰 자동) ── */
+.business-detail-panel__course-status {
+  background: var(--blue-50);
+  color: var(--blue-700);
 }
